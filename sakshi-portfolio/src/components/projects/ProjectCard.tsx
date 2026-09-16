@@ -1,0 +1,42 @@
+"use client";
+
+import { motion } from "framer-motion";
+import type { Project } from "@/src/types/project";
+
+interface ProjectCardProps {
+  project: Project;
+  onSelect: (project: Project) => void;
+}
+
+export function ProjectCard({ project, onSelect }: ProjectCardProps) {
+  return (
+    <motion.article
+      whileHover={{ y: -8 }}
+      transition={{ type: "spring", stiffness: 220, damping: 18 }}
+      className="group cursor-pointer overflow-hidden rounded-[32px] border border-white/80 bg-white/90 shadow-soft"
+      onClick={() => onSelect(project)}
+    >
+      <div className={`aspect-[4/3] bg-gradient-to-br ${project.accent} p-6`}>
+        <div className="flex h-full flex-col justify-between rounded-[28px] bg-white/10 p-5 text-white backdrop-blur-xl">
+          <span className="self-start rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.3em] text-white/85">
+            {project.category}
+          </span>
+          <div className="space-y-3">
+            <h3 className="text-2xl font-semibold text-white">{project.title}</h3>
+            <p className="text-sm leading-6 text-white/90">{project.summary}</p>
+          </div>
+        </div>
+      </div>
+      <div className="space-y-4 p-6">
+        <div className="flex flex-wrap gap-2">
+          {project.tags.slice(0, 4).map((tag) => (
+            <span key={tag} className="rounded-full bg-[#f8f5f2] px-3 py-1 text-xs font-medium text-[#6b7280]">
+              {tag}
+            </span>
+          ))}
+        </div>
+        <p className="text-sm leading-7 text-[#4b5563]">Click to explore details, design approach, and launch context.</p>
+      </div>
+    </motion.article>
+  );
+}

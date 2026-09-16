@@ -1,0 +1,10 @@
+{
+  "name": "Sakshi Rakhade",
+  "short_name": "Sakshi",
+  "description": "AI & Machine Learning portfolio for Sakshi Rakhade",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffdfb",
+  "theme_color": "#a78bfa",
+  "icons": []
+}

@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #fffdfb;
+  --surface: #f8f5f2;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #a78bfa;
+  --primary-soft: #ede9fe;
+  --secondary: #f9a8d4;
+  --accent: #93c5fd;
+  --shadow: 0 28px 80px rgba(31, 41, 55, 0.08);
+  --glass: rgba(255, 255, 255, 0.72);
+  --border: rgba(31, 41, 55, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: radial-gradient(circle at top left, rgba(167, 139, 250, 0.16), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(147, 197, 253, 0.18), transparent 24%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.24);
+  color: var(--text);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+section {
+  position: relative;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(24px);
+}
+
+.card-soft {
+  background: var(--card);
+  border-radius: 30px;
+  box-shadow: 0 24px 80px rgba(31, 41, 55, 0.08);
+}
+
+.section-heading {
+  font-family: var(--font-heading), Georgia, serif;
+  letter-spacing: -0.04em;
+}
+
+.glow-ring {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.32), 0 30px 80px rgba(167, 139, 250, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
