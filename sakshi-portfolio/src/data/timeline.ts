@@ -22,14 +22,23 @@ export const timeline: TimelineEvent[] = [
     details: ["Focused on Artificial Intelligence, machine learning, research, and community-driven technical initiatives."],
   },
   {
-    year: "2025",
-    title: "Leadership Expansion",
-    details: ["Became Vice President of TechAlfa and began leading community initiatives, workshops, and partnerships."],
+    year: "February 2026",
+    title: "Joined TechAlfa as Vice Chair",
+    details: [
+      "Joined TechAlfa in February 2026 as Vice Chair.",
+      "Took responsibility for community initiatives, technical activities, events, and team coordination.",
+      "Contributed to building a stronger student-led technical community.",
+    ],
   },
   {
-    year: "2026",
-    title: "Broader Leadership & Innovation",
-    details: ["Stepped into roles as Google Student Ambassador 2026, SRC Vice Chairperson, and HackWithIndia Chapter Lead while working on AI research and product development."],
+    year: "September 2026",
+    title: "Founded INNOVANTA",
+    details: [
+      "Founded INNOVANTA in September 2026.",
+      "INNOVANTA is a student-led innovation ecosystem focused on technology, AI, entrepreneurship, innovation, leadership, projects, and opportunities.",
+      'Vision/tagline: "MANIFEST. BUILD. IMPACT."',
+      "Built the initiative around student collaboration, innovation, and meaningful opportunities.",
+    ],
   },
   {
     year: "Future",

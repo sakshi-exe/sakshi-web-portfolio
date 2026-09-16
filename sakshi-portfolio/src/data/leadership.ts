@@ -1,11 +1,19 @@
 export const leadership = [
   {
-    role: "Co-Founder",
-    organization: "TechAlfa",
-    period: "2025 - Present",
+    role: "Vice Chair",
+    organization: "TechAlfa India",
+    period: "February 2026",
     description:
-      "Leading technical communities, student initiatives, and strategic partnerships while strengthening TechAlfa's visibility and impact across campus.",
-    tags: ["Leadership", "Community", "Partnerships"],
+      "Joined TechAlfa in February 2026 as Vice Chair, contributing to student community building, technical activities, event coordination, and team initiatives.",
+    tags: ["Leadership", "Community", "Technical Activities"],
+  },
+  {
+    role: "Founder",
+    organization: "INNOVANTA",
+    period: "September 2026",
+    description:
+      'Founded INNOVANTA in September 2026, a student-led innovation ecosystem focused on technology, AI, entrepreneurship, innovation, leadership, projects, and opportunities. Tagline: "MANIFEST. BUILD. IMPACT."',
+    tags: ["Innovation", "Leadership", "Community"],
   },
  
   {
