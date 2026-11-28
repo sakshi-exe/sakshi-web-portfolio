@@ -31,7 +31,7 @@ export function About() {
   return (
     <section
       id="my-story"
-      className="mt-24 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12"
+      className="portfolio-section portfolio-section--story mt-24 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12"
     >
       <SectionHeading
         title="My story in motion"
@@ -53,8 +53,8 @@ export function About() {
                 src="/images/profile/Sakshi.png"
                 alt="Sakshi Rakhade"
                 fill
+                sizes="96px"
                 className="object-cover"
-                priority
               />
             </div>
 

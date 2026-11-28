@@ -1,13 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { researchCards } from "@/src/data/research";
 
 export function Research() {
   return (
-    <section id="research" className="mt-16 rounded-[40px] bg-white/90 p-8 shadow-soft sm:p-10 lg:p-12">
+    <section id="research" className="portfolio-section portfolio-section--research mt-16 rounded-[40px] bg-white/90 p-8 shadow-soft sm:p-10 lg:p-12">
       <SectionHeading title="Research" subtitle="Current focus areas and future directions" />
+      <div className="research-feature">
+        <div className="research-feature-image">
+          <Image
+            src="/images/editorial/satellite-earth.jpg"
+            alt="Satellite view of Earth at night from orbit"
+            fill
+            sizes="(min-width: 1024px) 44vw, 100vw"
+          />
+          <span className="research-image-label">Remote sensing / 01</span>
+        </div>
+        <div className="research-feature-copy">
+          <p className="eyebrow">Looking at the bigger picture</p>
+          <h3>Signals, systems, and the world they serve.</h3>
+          <p>Research is a way to ask better questions, test ideas carefully, and make complex systems more useful to people.</p>
+        </div>
+      </div>
       <div className="grid gap-6 md:grid-cols-3">
         {researchCards.map((item) => (
           <motion.article

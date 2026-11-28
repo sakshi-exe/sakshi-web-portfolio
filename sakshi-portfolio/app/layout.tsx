@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { MotionConfig } from "framer-motion";
 import { siteConfig, getSiteUrl } from "@/src/lib/site";
 import "./globals.css";
 
@@ -49,9 +50,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${getSiteUrl()}/images/profile/avatar.svg`,
-        width: 1200,
-        height: 630,
+        url: `${getSiteUrl()}/images/profile/Sakshi.png`,
+        width: 941,
+        height: 1672,
         alt: siteConfig.name,
       },
     ],
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [`${getSiteUrl()}/images/profile/avatar.svg`],
+    images: [`${getSiteUrl()}/images/profile/Sakshi.png`],
     creator: "@sakshii_",
   },
   robots: {
@@ -87,7 +88,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        {children}
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
         <Script id="person-schema" type="application/ld+json" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
       </body>
     </html>

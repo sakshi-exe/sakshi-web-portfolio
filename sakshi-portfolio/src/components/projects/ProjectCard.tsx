@@ -13,10 +13,20 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
     <motion.article
       whileHover={{ y: -8 }}
       transition={{ type: "spring", stiffness: 220, damping: 18 }}
-      className="group cursor-pointer overflow-hidden rounded-[32px] border border-white/80 bg-white/90 shadow-soft"
+      className="project-card group cursor-pointer overflow-hidden rounded-[32px] border border-white/80 bg-white/90 shadow-soft"
       onClick={() => onSelect(project)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelect(project);
+        }
+      }}
+      tabIndex={0}
+      role="button"
+      aria-haspopup="dialog"
+      aria-label={`View ${project.title} project details`}
     >
-      <div className={`aspect-[4/3] bg-gradient-to-br ${project.accent} p-6`}>
+      <div className={`project-art aspect-[4/3] bg-gradient-to-br ${project.accent} p-6`} data-project={project.id}>
         <div className="flex h-full flex-col justify-between rounded-[28px] bg-white/10 p-5 text-white backdrop-blur-xl">
           <span className="self-start rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.3em] text-white/85">
             {project.category}

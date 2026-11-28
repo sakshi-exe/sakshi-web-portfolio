@@ -7,12 +7,10 @@ import { ThemeToggle } from "@/src/components/navbar/ThemeToggle";
 import { useScroll } from "@/src/hooks/useScroll";
 
 const navigation = [
-  { label: "My Story", href: "#my-story" },
-  { label: "What I Know", href: "#skills" },
-  { label: "Things I've Built", href: "#work" },
-  { label: "Beyond Coding", href: "#leadership" },
+  { label: "Story", href: "#my-story" },
+  { label: "Expertise", href: "#skills" },
+  { label: "Selected work", href: "#work" },
   { label: "Journey", href: "#journey" },
-  { label: "Moments", href: "#moments" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -22,21 +20,19 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 mx-auto w-full border-b border-white/70 bg-white/70 backdrop-blur-xl transition duration-500 ${
-        scrollY > 16 ? "shadow-soft" : "shadow-none"
+      className={`site-nav sticky top-0 z-40 mx-auto w-full transition duration-500 ${
+        scrollY > 16 ? "site-nav--scrolled" : ""
       }`}
     >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-6 py-4 sm:px-8 lg:px-10">
-        <a href="#home" className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.28em] text-[#1f2937]">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#a78bfa] to-[#93c5fd] text-white shadow-soft">SR</span>
-          <span>Portfolio</span>
+      <div className="site-nav-inner mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-6 py-3 sm:px-8 lg:px-12">
+        <a href="#home" className="site-brand" aria-label="Sakshi Rakhade — home">
+          <span className="site-brand-mark">S<span>.</span></span>
+          <span className="site-brand-name">Sakshi Rakhade</span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="site-nav-links hidden items-center gap-7 md:flex" aria-label="Main navigation">
           {navigation.map((item) => (
-            <a key={item.href} href={item.href} className="text-sm font-medium text-[#4b5563] transition hover:text-[#111827]">
-              {item.label}
-            </a>
+            <a key={item.href} href={item.href}>{item.label}</a>
           ))}
         </nav>
 
@@ -44,9 +40,10 @@ export function Navbar() {
           <ThemeToggle />
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5e7eb] bg-white text-[#1f2937] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa]/40 md:hidden"
+            className="nav-menu-button inline-flex h-11 w-11 items-center justify-center rounded-full md:hidden"
             onClick={() => setOpen(true)}
             aria-label="Open navigation menu"
+            aria-expanded={open}
           >
             <Menu size={18} />
           </button>

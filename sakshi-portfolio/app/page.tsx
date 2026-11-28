@@ -14,13 +14,15 @@ import { Skills } from "@/src/components/skills/Skills";
 import { Testimonials } from "@/src/components/testimonials/Testimonials";
 import { Certifications } from "@/src/components/certifications/Certifications";
 import { Timeline } from "@/src/components/timeline/Timeline";
+import { ScrollProgress } from "@/src/components/ui/ScrollProgress";
 
 export default function Home() {
   return (
-    <div className="relative overflow-hidden bg-[var(--bg)] text-[var(--text)]">
+    <div className="portfolio-shell relative overflow-hidden bg-[var(--bg)] text-[var(--text)]">
+      <ScrollProgress />
       <Navbar />
       <Hero />
-      <main className="relative mx-auto w-full max-w-[1440px] px-6 pb-24 pt-6 sm:px-8 lg:px-10">
+      <main className="portfolio-main relative mx-auto w-full max-w-[1440px] px-6 pb-24 pt-6 sm:px-8 lg:px-10">
         <About />
         <Achievements />
         <Skills />

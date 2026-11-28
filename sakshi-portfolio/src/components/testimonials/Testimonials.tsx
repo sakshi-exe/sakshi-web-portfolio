@@ -18,7 +18,7 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="mt-16 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12">
+    <section id="testimonials" className="portfolio-section portfolio-section--testimonials mt-16 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12">
       <SectionHeading title="Testimonials" subtitle="What collaborators say" />
       <div className="grid gap-6 lg:grid-cols-2">
         {testimonials.map((item) => (

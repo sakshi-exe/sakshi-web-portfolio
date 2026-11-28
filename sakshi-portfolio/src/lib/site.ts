@@ -17,7 +17,7 @@ export const siteConfig = {
     "SRC",
     "HackWithIndia",
   ],
-  defaultImage: "/images/profile/avatar.svg",
+  defaultImage: "/images/profile/Sakshi.png",
 };
 
 export function getSiteUrl() {

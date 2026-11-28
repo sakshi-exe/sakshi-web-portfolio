@@ -1,32 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 const storageKey = "sakshi-theme";
 
-export type ThemeMode = "light" | "dark";
-
 export function useTheme() {
-  const [theme, setTheme] = useState<ThemeMode>(() => {
-    if (typeof window === "undefined") {
-      return "light";
-    }
-
-    const saved = window.localStorage.getItem(storageKey) as ThemeMode | null;
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    return saved || (prefersDark ? "dark" : "light");
-  });
-
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem(storageKey, theme);
-  }, [theme]);
+    const saved = window.localStorage.getItem(storageKey);
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = saved === "dark" || (saved !== "light" && prefersDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, []);
 
   const toggleTheme = () => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
+    const isDark = document.documentElement.classList.toggle("dark");
+    window.localStorage.setItem(storageKey, isDark ? "dark" : "light");
   };
 
-  return { theme, toggleTheme };
+  return { toggleTheme };
 }

@@ -4,7 +4,7 @@ import { SocialLinks } from "@/src/components/contact/SocialLinks";
 
 export function Contact() {
   return (
-    <section id="contact" className="mt-16 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12">
+    <section id="contact" className="portfolio-section portfolio-section--contact mt-16 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12">
       <SectionHeading title="Let's build something amazing together" subtitle="Reach out for AI, research, community, or product collaboration" />
       <div className="grid gap-6 xl:grid-cols-[1fr_0.85fr]">
         <div className="flex flex-col justify-between rounded-[32px] border border-white/80 bg-white/90 p-8 shadow-sm">

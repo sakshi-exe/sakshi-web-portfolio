@@ -19,7 +19,7 @@ export function Projects() {
   );
 
   return (
-    <section id="work" className="mt-16 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12">
+    <section id="work" className="portfolio-section portfolio-section--projects mt-16 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12">
       <SectionHeading title="Things I’ve built" subtitle="Projects that balance AI, product, and community" />
       <ProjectFilters categories={categories} active={activeCategory} onSelect={setActiveCategory} />
       <div className="mt-8 grid gap-6 xl:grid-cols-2">

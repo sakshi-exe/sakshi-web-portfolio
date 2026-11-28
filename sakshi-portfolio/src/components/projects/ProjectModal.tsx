@@ -31,7 +31,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="w-full max-w-3xl rounded-[32px] border border-white/10 bg-white p-6 shadow-2xl sm:p-8"
+            className="project-modal-panel w-full max-w-3xl rounded-[32px] border border-white/10 bg-white p-6 shadow-2xl sm:p-8"
             onClick={(event) => event.stopPropagation()}
             role="dialog"
             aria-modal="true"
@@ -78,9 +78,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <Button href={project.repo} variant="secondary" className="w-full justify-center gap-2">
                     <GitBranch size={16} /> GitHub
                   </Button>
-                  <Button href={project.demo} variant="primary" className="w-full justify-center gap-2">
-                    <ExternalLink size={16} /> Live Demo
-                  </Button>
+                  {project.demo && !project.demo.includes(".example.com") ? (
+                    <Button href={project.demo} variant="primary" className="w-full justify-center gap-2">
+                      <ExternalLink size={16} /> Live Demo
+                    </Button>
+                  ) : null}
                 </div>
               </div>
             </div>

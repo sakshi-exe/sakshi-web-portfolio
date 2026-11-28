@@ -7,7 +7,7 @@ import { achievements } from "@/src/data/achievements";
 
 export function Achievements() {
   return (
-    <section id="achievements" className="mt-16 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12">
+    <section id="achievements" className="portfolio-section portfolio-section--achievements mt-16 rounded-[40px] bg-[var(--surface)] p-8 shadow-soft sm:p-10 lg:p-12">
       <SectionHeading title="Achievements and milestones" subtitle="A record of impact, awards, and growth" />
       <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
         <div className="space-y-4">

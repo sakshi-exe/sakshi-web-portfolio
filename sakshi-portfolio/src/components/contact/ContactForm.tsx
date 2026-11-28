@@ -74,7 +74,7 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4 rounded-[32px] border border-white/80 bg-white/90 p-8 shadow-sm">
+    <form onSubmit={handleSubmit} className="contact-form grid gap-4 rounded-[32px] border border-white/80 bg-white/90 p-8 shadow-sm">
       <div className="absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden" aria-hidden="true">
         <label>
           Leave this blank
