@@ -1,9 +1,25 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Image from "next/image";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { currentWork } from "@/src/data/currentWork";
+
+const revealVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const revealMaskVariants: Variants = {
+  hidden: { clipPath: "inset(0 100% 0 0)" },
+  visible: {
+    clipPath: "inset(0 0% 0 0)",
+    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 export function CurrentWork() {
   const reduceMotion = useReducedMotion();
@@ -14,18 +30,20 @@ export function CurrentWork() {
       <div className="current-work-feature">
         <motion.div
           className="current-work-image"
-          initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 100% 0 0)" }}
-          whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0% 0 0)" }}
+          initial={reduceMotion ? false : "hidden"}
+          whileInView={reduceMotion ? { opacity: 1 } : "visible"}
+          variants={reduceMotion ? undefined : revealVariants}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Image
-            src="/images/editorial/research-studio.jpg"
-            alt="Open plan collaborative workspace with glass meeting rooms"
-            fill
-            sizes="(min-width: 1024px) 48vw, 100vw"
-          />
-          <span>Ideas take shape together</span>
+          <motion.div className="current-work-image-reveal" variants={reduceMotion ? undefined : revealMaskVariants}>
+            <Image
+              src="/images/editorial/research-studio.jpg"
+              alt="Open plan collaborative workspace with glass meeting rooms"
+              fill
+              sizes="(min-width: 1024px) 48vw, 100vw"
+            />
+            <span>Ideas take shape together</span>
+          </motion.div>
         </motion.div>
         <div className="current-work-note">
           <p className="eyebrow">A practice in progress</p>
@@ -41,7 +59,7 @@ export function CurrentWork() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.7 }}
-            className="rounded-[32px] border border-[#f3e8ff] bg-[var(--surface)] p-6 shadow-sm"
+            className="rounded-[32px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
           >
             <h3 className="text-xl font-semibold text-[#111827]">{item.title}</h3>
             <p className="mt-4 text-sm leading-7 text-[#4b5563]">{item.description}</p>

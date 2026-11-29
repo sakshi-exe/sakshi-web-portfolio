@@ -13,16 +13,16 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gradient-to-r from-[#a78bfa] to-[#93c5fd] text-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-xl",
+    "bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-[var(--on-accent)] shadow-soft transition hover:-translate-y-0.5 hover:shadow-xl",
   secondary:
-    "border border-[#d8b4fe] bg-white text-[#1f2937] shadow-soft transition hover:border-[#a78bfa] hover:bg-[#faf5ff]",
+    "border border-[var(--border)] bg-[var(--glass)] text-[var(--text)] shadow-soft transition hover:border-[var(--primary)] hover:bg-[var(--surface)]",
   ghost:
-    "text-[#1f2937] bg-transparent border border-transparent hover:bg-[#f8f5f2] transition",
+    "text-[var(--text)] bg-transparent border border-transparent hover:bg-[var(--surface)] transition",
 };
 
 export function Button({ href, variant = "primary", className, children, ...props }: ButtonProps) {
   const styles = cn(
-    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa]/40",
+    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]/40",
     variants[variant],
     className,
   );

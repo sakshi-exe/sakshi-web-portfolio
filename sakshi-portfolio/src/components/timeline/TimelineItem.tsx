@@ -10,7 +10,7 @@ export function TimelineItem({ event }: { event: TimelineEvent }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.65 }}
-      className="group rounded-[32px] border border-[#f3e8ff] bg-white/95 p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg"
+      className="group rounded-[32px] border border-[var(--border)] bg-white/95 p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg"
     >
       <div className="flex items-center justify-between gap-4">
         <div>

@@ -83,45 +83,45 @@ export function ContactForm() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-2 text-sm text-[#4b5563]">
+        <label className="space-y-2 text-sm text-[var(--muted)]">
           Name
           <input
             name="name"
             value={formData.name}
             onChange={handleChange}
-            className="w-full rounded-3xl border border-[#e5e7eb] bg-[#f8f5f2] px-4 py-3 text-sm text-[#111827] outline-none transition focus:border-[#a78bfa]"
+            className="w-full rounded-3xl border border-[var(--border)] bg-[var(--field-bg)] px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)]"
             required
           />
         </label>
-        <label className="space-y-2 text-sm text-[#4b5563]">
+        <label className="space-y-2 text-sm text-[var(--muted)]">
           Email
           <input
             name="email"
             type="email"
             value={formData.email}
             onChange={handleChange}
-            className="w-full rounded-3xl border border-[#e5e7eb] bg-[#f8f5f2] px-4 py-3 text-sm text-[#111827] outline-none transition focus:border-[#a78bfa]"
+            className="w-full rounded-3xl border border-[var(--border)] bg-[var(--field-bg)] px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)]"
             required
           />
         </label>
       </div>
-      <label className="space-y-2 text-sm text-[#4b5563]">
+      <label className="space-y-2 text-sm text-[var(--muted)]">
         Subject
         <input
           name="subject"
           value={formData.subject}
           onChange={handleChange}
-          className="w-full rounded-3xl border border-[#e5e7eb] bg-[#f8f5f2] px-4 py-3 text-sm text-[#111827] outline-none transition focus:border-[#a78bfa]"
+          className="w-full rounded-3xl border border-[var(--border)] bg-[var(--field-bg)] px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)]"
         />
       </label>
-      <label className="space-y-2 text-sm text-[#4b5563]">
+      <label className="space-y-2 text-sm text-[var(--muted)]">
         Message
         <textarea
           name="message"
           rows={5}
           value={formData.message}
           onChange={handleChange}
-          className="w-full rounded-3xl border border-[#e5e7eb] bg-[#f8f5f2] px-4 py-3 text-sm text-[#111827] outline-none transition focus:border-[#a78bfa]"
+          className="w-full rounded-3xl border border-[var(--border)] bg-[var(--field-bg)] px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)]"
           required
         />
       </label>

@@ -86,7 +86,7 @@ export function About() {
             {storyCards.map((card) => (
               <div
                 key={card.title}
-                className="rounded-[28px] border border-[#f3e8ff] bg-[#faf5ff] p-5 shadow-sm"
+                className="rounded-[28px] border border-[var(--border)] bg-[var(--accent-tint)] p-5 shadow-sm"
               >
                 <h4 className="text-lg font-semibold text-[#111827]">
                   {card.title}
@@ -107,7 +107,7 @@ export function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="rounded-[32px] border border-white/80 bg-gradient-to-br from-[#fff5f7] to-[#eef2ff] p-8 shadow-soft"
+            className="rounded-[32px] border border-[var(--border)] bg-gradient-to-br from-[var(--accent-tint)] to-[var(--primary-soft)] p-8 shadow-soft"
           >
             <p className="text-sm uppercase tracking-[0.32em] text-[#6b7280]">
               Perspective

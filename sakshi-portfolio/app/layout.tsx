@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#a78bfa",
+  themeColor: "#C2183A",
 };
 
 export default function RootLayout({
@@ -88,6 +88,28 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+        <Script
+          id="theme-bootstrap"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(() => {
+              const root = document.documentElement;
+              let savedTheme = null;
+              try {
+                savedTheme = window.localStorage.getItem("sakshi-theme");
+              } catch (error) {
+                console.error("Unable to read the saved theme preference.", error);
+              }
+              const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+              const theme = savedTheme === "light" || savedTheme === "dark"
+                ? savedTheme
+                : prefersLight ? "light" : "dark";
+              root.dataset.theme = theme;
+              root.classList.toggle("light", theme === "light");
+              root.classList.toggle("dark", theme === "dark");
+            })();`,
+          }}
+        />
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
         <Script id="person-schema" type="application/ld+json" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
       </body>

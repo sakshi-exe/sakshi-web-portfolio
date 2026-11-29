@@ -31,7 +31,7 @@ export function Stats() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.7 }}
-              className="rounded-[28px] border border-[#f3e8ff] bg-[#faf5ff] p-6"
+              className="rounded-[28px] border border-[var(--border)] bg-[var(--accent-tint)] p-6"
             >
               <p className="text-4xl font-semibold text-[#111827]">
                 <CountUp end={item.value} duration={1.8} />+

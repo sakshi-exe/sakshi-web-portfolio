@@ -16,7 +16,7 @@ export function Languages() {
             <span>{language.value}%</span>
           </div>
           <div className="h-3 overflow-hidden rounded-full bg-[#e5e7eb]">
-            <div className="h-full rounded-full bg-gradient-to-r from-[#a78bfa] to-[#93c5fd]" style={{ width: `${language.value}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--accent-dark)]" style={{ width: `${language.value}%` }} />
           </div>
         </div>
       ))}

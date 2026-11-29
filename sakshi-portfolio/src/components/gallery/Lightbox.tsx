@@ -26,7 +26,7 @@ export function Lightbox({ item, onClose }: LightboxProps) {
         >
           <motion.div
             ref={dialogRef}
-            className="w-full max-w-3xl rounded-[36px] border border-white/10 bg-white p-6 shadow-2xl"
+            className="gallery-lightbox-panel w-full max-w-3xl rounded-[36px] border border-white/10 bg-white p-6 shadow-2xl"
             initial={{ y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}

@@ -15,7 +15,7 @@ export function Responsibilities() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.75 }}
-      className="rounded-[32px] border border-[#f3e8ff] bg-[#faf5ff] p-8 shadow-sm"
+      className="rounded-[32px] border border-[var(--border)] bg-[var(--accent-tint)] p-8 shadow-sm"
     >
       <p className="text-sm uppercase tracking-[0.28em] text-[#6b7280]">Beyond coding</p>
       <h3 className="mt-3 text-2xl font-semibold text-[#111827]">Leadership, design, and impact work.</h3>

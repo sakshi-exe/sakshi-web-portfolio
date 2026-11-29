@@ -42,7 +42,7 @@ export function TerminalModal() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="w-full max-w-3xl rounded-[32px] border border-white/10 bg-slate-950/95 p-6 shadow-2xl"
+            className="terminal-modal-panel w-full max-w-3xl rounded-[32px] border border-white/10 bg-slate-950/95 p-6 shadow-2xl"
           >
             <div className="mb-6 flex items-center justify-between gap-4">
               <div>
@@ -51,13 +51,14 @@ export function TerminalModal() {
               </div>
               <button
                 type="button"
-                className="rounded-full border border-white/20 bg-white/5 p-2 text-white transition hover:bg-white/10"
+                className="terminal-modal-close rounded-full border border-white/20 bg-white/5 p-2 text-white transition hover:bg-white/10"
                 onClick={() => setOpen(false)}
+                aria-label="Close interactive terminal"
               >
                 <X size={18} />
               </button>
             </div>
-            <div className="rounded-3xl border border-white/10 bg-slate-950 p-6 text-sm text-slate-300">
+            <div className="terminal-modal-content rounded-3xl border border-white/10 bg-slate-950 p-6 text-sm text-slate-300">
               {lines.map((line) => (
                 <p key={line} className="mb-3 font-mono leading-7">
                   {line}

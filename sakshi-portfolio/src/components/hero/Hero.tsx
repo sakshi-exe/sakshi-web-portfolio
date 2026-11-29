@@ -72,7 +72,7 @@ export function Hero() {
             <span>Building across<br />AI &amp; the web</span>
           </div>
           <div className="hero-float-card hero-float-card--bottom glass-panel">
-            <span className="hero-float-mark hero-float-mark--lime">
+            <span className="hero-float-mark hero-float-mark--cherry">
               <Sparkles size={16} aria-hidden="true" />
             </span>
             <span>Ideas grow<br />in community</span>

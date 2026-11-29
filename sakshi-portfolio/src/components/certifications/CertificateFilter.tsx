@@ -21,11 +21,9 @@ export function CertificateFilter() {
             key={category}
             type="button"
             onClick={() => setActive(category)}
-            className={`rounded-full border px-4 py-2 text-sm transition ${
-              active === category
-                ? "border-[#a78bfa] bg-[#f5f3ff] text-[#5b21b6]"
-                : "border-[#e5e7eb] bg-white text-[#4b5563] hover:bg-[#f8f5f2]"
-            }`}
+            aria-pressed={active === category}
+            data-active={active === category}
+            className="certificate-filter-button rounded-full border px-4 py-2 text-sm transition"
           >
             {category}
           </button>
@@ -35,16 +33,16 @@ export function CertificateFilter() {
         {filtered.map((item) => (
           <article
             key={item.title}
-            className="rounded-[32px] border border-[#f3e8ff] bg-white/95 p-6 shadow-sm"
+            className="rounded-[32px] border border-[var(--border)] bg-white/95 p-6 shadow-sm"
           >
             <div className="flex items-center justify-between gap-4">
               <h3 className="text-lg font-semibold text-[#111827]">{item.title}</h3>
-              <span className="rounded-full bg-[#eef2ff] px-3 py-1 text-xs uppercase tracking-[0.28em] text-[#2563eb]">
+              <span className="rounded-full bg-[var(--primary-soft)] px-3 py-1 text-xs uppercase tracking-[0.28em] text-[var(--primary)]">
                 {item.year}
               </span>
             </div>
             <p className="mt-3 text-sm leading-7 text-[#4b5563]">{item.issuer}</p>
-            <div className="mt-4 inline-flex rounded-full bg-[#faf5ff] px-3 py-1 text-xs uppercase tracking-[0.28em] text-[#6b7280]">
+            <div className="mt-4 inline-flex rounded-full bg-[var(--accent-tint)] px-3 py-1 text-xs uppercase tracking-[0.28em] text-[#6b7280]">
               {item.category}
             </div>
           </article>

@@ -36,7 +36,7 @@ export function TechStack() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7 }}
-      className="rounded-[32px] border border-[#f3e8ff] bg-[#faf5ff] p-6 shadow-sm"
+      className="rounded-[32px] border border-[var(--border)] bg-[var(--accent-tint)] p-6 shadow-sm"
     >
       <p className="text-sm uppercase tracking-[0.28em] text-[#6b7280]">Core expertise</p>
       <div className="mt-5 space-y-3">

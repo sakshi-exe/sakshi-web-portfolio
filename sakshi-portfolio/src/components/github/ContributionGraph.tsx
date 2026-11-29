@@ -1,4 +1,11 @@
 const contributionLevels = [0, 1, 2, 3, 4];
+const levelClasses = [
+  "bg-[var(--border)]",
+  "bg-[var(--accent-tint)]",
+  "bg-[var(--accent-soft)]",
+  "bg-[var(--primary)]",
+  "bg-[var(--accent-dark)]",
+];
 
 const rows = Array.from({ length: 7 }, (_, row) =>
   Array.from({ length: 14 }, (_, col) => ({
@@ -15,17 +22,7 @@ export function ContributionGraph() {
           {row.map((cell) => (
             <span
               key={cell.key}
-              className={`h-3 w-3 rounded-sm bg-slate-200 transition ${
-                cell.level === 0
-                  ? "bg-slate-200"
-                  : cell.level === 1
-                  ? "bg-[#bfdbfe]"
-                  : cell.level === 2
-                  ? "bg-[#93c5fd]"
-                  : cell.level === 3
-                  ? "bg-[#a78bfa]"
-                  : "bg-[#7c3aed]"
-              }`}
+              className={`h-3 w-3 rounded-sm transition ${levelClasses[cell.level]}`}
             />
           ))}
         </div>

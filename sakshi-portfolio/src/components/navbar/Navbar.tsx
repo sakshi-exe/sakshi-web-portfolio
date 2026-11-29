@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Menu } from "lucide-react";
 import { MobileMenu } from "@/src/components/navbar/MobileMenu";
@@ -18,6 +18,7 @@ const navigation = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#my-story");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const scrollY = useScroll();
 
   useEffect(() => {
@@ -41,6 +42,22 @@ export function Navbar() {
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   return (
     <header
@@ -76,10 +93,11 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <ThemeToggle />
           <button
+            ref={menuButtonRef}
             type="button"
             className="nav-menu-button inline-flex h-11 w-11 items-center justify-center rounded-full md:hidden"
-            onClick={() => setOpen(true)}
-            aria-label="Open navigation menu"
+            onClick={() => setOpen((isOpen) => !isOpen)}
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
           >
             <Menu size={18} />

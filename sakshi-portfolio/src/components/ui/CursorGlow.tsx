@@ -12,7 +12,7 @@ export function CursorGlow() {
 
   return (
     <motion.div
-      className="pointer-events-none fixed left-0 top-0 z-[1000] h-24 w-24 rounded-full bg-[#a78bfa]/20 blur-3xl"
+      className="pointer-events-none fixed left-0 top-0 z-[1000] h-24 w-24 rounded-full bg-[var(--primary-soft)] blur-3xl"
       animate={{ x: x - 96, y: y - 96 }}
       transition={{ ease: "linear", duration: 0.1 }}
     />

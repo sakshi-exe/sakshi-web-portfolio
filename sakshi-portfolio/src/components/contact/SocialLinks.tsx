@@ -17,9 +17,9 @@ export function SocialLinks() {
             href={link.href}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-3 rounded-[28px] border border-[#e5e7eb] bg-[#f8f5f2] px-5 py-4 text-sm font-medium text-[#111827] transition hover:border-[#a78bfa] hover:bg-white"
+            className="social-link flex items-center gap-3 rounded-[28px] border border-[var(--border)] bg-[var(--glass)] px-5 py-4 text-sm font-medium text-[var(--text)] transition hover:border-[var(--primary)] hover:bg-white"
           >
-            <Icon size={18} className="text-[#a78bfa]" />
+            <Icon size={18} className="text-[var(--primary)]" />
             {link.label}
           </a>
         );

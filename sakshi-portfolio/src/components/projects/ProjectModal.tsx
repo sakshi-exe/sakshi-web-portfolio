@@ -46,7 +46,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
               <button
                 type="button"
-                className="rounded-full border border-[#e5e7eb] bg-[#f8f5f2] p-3 text-[#111827] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa]/40"
+                className="project-modal-close rounded-full border border-[var(--border)] bg-[var(--accent-tint)] p-3 text-[var(--text)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]/40"
                 onClick={onClose}
                 aria-label="Close project details"
               >
@@ -59,13 +59,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <ul className="space-y-3 text-sm leading-7 text-[#4b5563]">
                   {project.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-3">
-                      <span className="mt-1 h-2 w-2 rounded-full bg-[#a78bfa]" />
+                      <span className="mt-1 h-2 w-2 rounded-full bg-[var(--primary)]" />
                       <span>{highlight}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="space-y-3 rounded-[28px] border border-[#f3e8ff] bg-[#faf5ff] p-6">
+              <div className="project-modal-tech space-y-3 rounded-[28px] border border-[var(--border)] bg-[var(--accent-tint)] p-6">
                 <p className="text-sm uppercase tracking-[0.28em] text-[#6b7280]">Tech stack</p>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (

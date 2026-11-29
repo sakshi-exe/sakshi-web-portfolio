@@ -1,20 +1,26 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/src/hooks/useTheme";
 
 export function ThemeToggle() {
-  const { toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
+  const nextTheme = theme === "light" ? "dark" : "light";
 
   return (
-    <button
+    <motion.button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/70 text-[#1f2937] shadow-soft transition hover:bg-[#faf5ff]"
+      className="theme-toggle-button inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-soft transition"
       aria-label="Toggle color theme"
+      aria-pressed={theme === "light"}
+      title={`Switch to ${nextTheme} mode`}
+      whileHover={{ scale: 1.06 }}
+      whileTap={{ scale: 0.92 }}
     >
       <Sun className="theme-icon theme-icon--sun" size={18} aria-hidden="true" />
       <Moon className="theme-icon theme-icon--moon" size={18} aria-hidden="true" />
-    </button>
+    </motion.button>
   );
 }

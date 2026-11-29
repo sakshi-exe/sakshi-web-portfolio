@@ -31,7 +31,7 @@ export function ExperienceCard({ role, organization, period, description, tags }
       <p className="mt-4 text-sm leading-7 text-[#4b5563]">{description}</p>
       <div className="mt-5 flex flex-wrap gap-2">
         {tags.map((tag) => (
-          <span key={tag} className="rounded-full bg-[#f4f1ff] px-3 py-1 text-xs text-[#5b21b6]">
+          <span key={tag} className="rounded-full bg-[var(--primary-soft)] px-3 py-1 text-xs text-[var(--primary)]">
             {tag}
           </span>
         ))}

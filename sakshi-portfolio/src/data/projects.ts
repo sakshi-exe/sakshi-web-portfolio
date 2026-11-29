@@ -17,7 +17,7 @@ export const projects: Project[] = [
     repo: "https://github.com/sakshi-exe/Safarnamasafarnama",
     demo: "https://safarnama.example.com",
     category: "AI",
-    accent: "from-[#a78bfa]/80 via-[#f9a8d4]/80 to-[#93c5fd]/80",
+    accent: "from-[var(--primary)]/80 via-[var(--accent-soft)]/80 to-[var(--accent-dark)]/80",
   },
   {
     id: "signalless",
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     repo: "https://github.com/sakshi-exe/SignalLess",
     demo: "https://signalless.example.com",
     category: "Research",
-    accent: "from-[#93c5fd]/80 via-[#a78bfa]/80 to-[#f9a8d4]/80",
+    accent: "from-[var(--accent-dark)]/80 via-[var(--primary)]/80 to-[var(--accent-soft)]/80",
   },
   {
     id: "satellite-ai",
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     repo: "https://github.com/sakshi-exe/satellite-temporal-interpolation",
     demo: "https://satellite-ai.example.com",
     category: "AI",
-    accent: "from-[#93c5fd]/80 via-[#a78bfa]/80 to-[#f9a8d4]/80",
+    accent: "from-[var(--accent-soft)]/80 via-[var(--accent-dark)]/80 to-[var(--primary)]/80",
   },
   {
     id: "civicfix",
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     repo: "https://github.com/sakshi-exe/Civic-Fix",
     demo: "https://civicfix.example.com",
     category: "Web",
-    accent: "from-[#f9a8d4]/80 via-[#93c5fd]/80 to-[#a78bfa]/80",
+    accent: "from-[var(--accent-soft)]/80 via-[var(--primary)]/80 to-[var(--accent-dark)]/80",
   },
 ];
 
