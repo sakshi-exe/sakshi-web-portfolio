@@ -13,11 +13,9 @@ export function ProjectFilters({ categories, active, onSelect }: ProjectFiltersP
         <button
           key={category}
           type="button"
-          className={`rounded-full border px-5 py-2 text-sm transition ${
-            active === category
-              ? "border-[#a78bfa] bg-[#f5f3ff] text-[#5b21b6]"
-              : "border-[#e5e7eb] bg-white text-[#4b5563] hover:bg-[#f8f5f2]"
-          }`}
+          aria-pressed={active === category}
+          data-active={active === category}
+          className="project-filter-button"
           onClick={() => onSelect(category)}
         >
           {category}

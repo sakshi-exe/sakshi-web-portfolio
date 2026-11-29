@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Menu } from "lucide-react";
 import { MobileMenu } from "@/src/components/navbar/MobileMenu";
 import { ThemeToggle } from "@/src/components/navbar/ThemeToggle";
@@ -16,7 +17,30 @@ const navigation = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState("#my-story");
   const scrollY = useScroll();
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const activeEntry = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+
+        if (activeEntry) {
+          setActiveHref(`#${activeEntry.target.id}`);
+        }
+      },
+      { rootMargin: "-30% 0px -60% 0px" },
+    );
+
+    navigation.forEach(({ href }) => {
+      const section = document.querySelector(href);
+      if (section) observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header
@@ -32,7 +56,20 @@ export function Navbar() {
 
         <nav className="site-nav-links hidden items-center gap-7 md:flex" aria-label="Main navigation">
           {navigation.map((item) => (
-            <a key={item.href} href={item.href}>{item.label}</a>
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={activeHref === item.href ? "location" : undefined}
+            >
+              {item.label}
+              {activeHref === item.href ? (
+                <motion.span
+                  layoutId="active-nav-indicator"
+                  className="site-nav-active-indicator"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              ) : null}
+            </a>
           ))}
         </nav>
 

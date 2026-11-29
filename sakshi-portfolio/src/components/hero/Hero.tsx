@@ -49,6 +49,7 @@ export function Hero() {
         >
           <div className="hero-orbit hero-orbit--one" aria-hidden="true" />
           <div className="hero-orbit hero-orbit--two" aria-hidden="true" />
+          <div className="hero-poster-word" aria-hidden="true">SAKSHI</div>
 
           <div className="hero-portrait">
             <Image

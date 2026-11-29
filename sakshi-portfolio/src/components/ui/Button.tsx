@@ -22,7 +22,7 @@ const variants: Record<Variant, string> = {
 
 export function Button({ href, variant = "primary", className, children, ...props }: ButtonProps) {
   const styles = cn(
-    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa]/40",
+    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa]/40",
     variants[variant],
     className,
   );

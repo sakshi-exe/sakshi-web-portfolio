@@ -1,16 +1,24 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { researchCards } from "@/src/data/research";
 
 export function Research() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="research" className="portfolio-section portfolio-section--research mt-16 rounded-[40px] bg-white/90 p-8 shadow-soft sm:p-10 lg:p-12">
       <SectionHeading title="Research" subtitle="Current focus areas and future directions" />
       <div className="research-feature">
-        <div className="research-feature-image">
+        <motion.div
+          className="research-feature-image"
+          initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+          whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0% 0 0)" }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        >
           <Image
             src="/images/editorial/satellite-earth.jpg"
             alt="Satellite view of Earth at night from orbit"
@@ -18,7 +26,7 @@ export function Research() {
             sizes="(min-width: 1024px) 44vw, 100vw"
           />
           <span className="research-image-label">Remote sensing / 01</span>
-        </div>
+        </motion.div>
         <div className="research-feature-copy">
           <p className="eyebrow">Looking at the bigger picture</p>
           <h3>Signals, systems, and the world they serve.</h3>

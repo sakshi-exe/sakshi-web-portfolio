@@ -11,8 +11,18 @@ interface ProjectCardProps {
 export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   return (
     <motion.article
-      whileHover={{ y: -8 }}
-      transition={{ type: "spring", stiffness: 220, damping: 18 }}
+      variants={{
+        hidden: { opacity: 0, y: 18, scale: 0.97 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: { type: "spring", stiffness: 150, damping: 20 },
+        },
+      }}
+      whileHover={{ y: -4, scale: 1.01 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ type: "spring", stiffness: 260, damping: 22 }}
       className="project-card group cursor-pointer overflow-hidden rounded-[32px] border border-white/80 bg-white/90 shadow-soft"
       onClick={() => onSelect(project)}
       onKeyDown={(event) => {

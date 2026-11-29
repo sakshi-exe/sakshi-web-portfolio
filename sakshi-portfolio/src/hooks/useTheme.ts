@@ -7,14 +7,12 @@ const storageKey = "sakshi-theme";
 export function useTheme() {
   useEffect(() => {
     const saved = window.localStorage.getItem(storageKey);
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = saved === "dark" || (saved !== "light" && prefersDark);
-    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.classList.toggle("light", saved === "light");
   }, []);
 
   const toggleTheme = () => {
-    const isDark = document.documentElement.classList.toggle("dark");
-    window.localStorage.setItem(storageKey, isDark ? "dark" : "light");
+    const isLight = document.documentElement.classList.toggle("light");
+    window.localStorage.setItem(storageKey, isLight ? "light" : "dark");
   };
 
   return { toggleTheme };

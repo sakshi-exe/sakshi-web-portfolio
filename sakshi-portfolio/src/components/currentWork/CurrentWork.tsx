@@ -1,16 +1,24 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { currentWork } from "@/src/data/currentWork";
 
 export function CurrentWork() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="current-work" className="portfolio-section portfolio-section--current mt-16 rounded-[40px] bg-white/90 p-8 shadow-soft sm:p-10 lg:p-12">
       <SectionHeading title="Currently working on" subtitle="Live projects and active research" />
       <div className="current-work-feature">
-        <div className="current-work-image">
+        <motion.div
+          className="current-work-image"
+          initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+          whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0% 0 0)" }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        >
           <Image
             src="/images/editorial/research-studio.jpg"
             alt="Open plan collaborative workspace with glass meeting rooms"
@@ -18,7 +26,7 @@ export function CurrentWork() {
             sizes="(min-width: 1024px) 48vw, 100vw"
           />
           <span>Ideas take shape together</span>
-        </div>
+        </motion.div>
         <div className="current-work-note">
           <p className="eyebrow">A practice in progress</p>
           <h3>Research, product, and people — in the same frame.</h3>
