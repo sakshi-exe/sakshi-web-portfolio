@@ -1582,10 +1582,32 @@ section {
     transparent !important;
 }
 
+#testimonials .testimonials-marquee {
+  overflow: hidden;
+}
+
+#testimonials .testimonials-track {
+  display: flex;
+  width: max-content;
+  animation: testimonials-scroll 180s linear infinite;
+}
+
+#testimonials .testimonials-group {
+  display: flex;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+#testimonials .testimonial-card {
+  display: flex;
+  flex: 0 0 min(86vw, 380px);
+  flex-direction: column;
+}
+
 #testimonials article {
   position: relative;
   padding: 1.4rem;
-  padding-top: 2.5rem;
+  padding-top: 3.25rem;
   background:
     linear-gradient(140deg, rgba(255, 255, 255, 0.055), transparent 70%),
     #171213;
@@ -1593,24 +1615,30 @@ section {
 
 #testimonials article::before {
   position: absolute;
-  top: 0.85rem;
-  left: 1.8rem;
+  top: 0.55rem;
+  left: 1.4rem;
   color: #f05a49;
   content: "“";
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 5rem;
+  font-size: 2.75rem;
   line-height: 1;
 }
 
 #testimonials article p:first-child {
   color: #e8dcd3;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-  line-height: 1.55;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.65;
 }
 
 #testimonials article p:last-child {
   color: #df9477;
+}
+
+@keyframes testimonials-scroll {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 #contact {
@@ -2982,6 +3010,10 @@ html.light .certificate-filter-button[data-active="true"] {
   .research-feature-image {
     clip-path: none !important;
     opacity: 1 !important;
+  }
+
+  #testimonials .testimonials-track {
+    animation: none;
   }
 
   *,
