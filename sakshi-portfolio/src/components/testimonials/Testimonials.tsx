@@ -21,7 +21,12 @@ const testimonials = [
   {
     quote:
       "I really enjoy working with you! It's a great experience, and I get to learn so much along the way. You're always kind, helpful and easy to approach, which makes working together even better. Looking forward to learning and working together more!",
-    author: "Sharwari Nimkar, Event head at Innovanta",
+    author: "Sharwari Nimkar, Event and Community Lead at Innovanta",
+  },
+   {
+    quote:
+      "I genuinely appreciate your vision, dedication, and the passion you bring towards building Innovanta. Being a part of this journey as a Media Associate has been a great learning experience, giving us opportunities to explore, create, and grow. Your enthusiasm motivates us to push our limits and contribute beyond our roles. Keep inspiring us to dream bigger and build something meaningful. Looking forward to being a part of everything Innovanta becomes!",
+    author: "SamJuna, Media and Video Associate at Innovanta",
   },
 ];
 
